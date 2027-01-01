@@ -1729,3 +1729,4 @@ mod tests {
         assert_eq!(data.savefiles[0].path, "saves/");
         assert_eq!(data.savefiles[0].pattern, "*.sav");
     }
+}
