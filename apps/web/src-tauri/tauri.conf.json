@@ -22,5 +22,15 @@
     "security": {
       "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:4871 https://api.steampowered.com https://store.steampowered.com https://steamcommunity.com https://steamcdn-a.akamaihd.net https://avatars.steamstatic.com https://cdn.akamai.steamstatic.com; img-src 'self' https://steamcdn-a.akamaihd.net https://avatars.steamstatic.com https://cdn.akamai.steamstatic.com asset: https://asset.localhost data:; script-src 'self'; style-src 'self' 'unsafe-inline'"
     }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
   }
 }
