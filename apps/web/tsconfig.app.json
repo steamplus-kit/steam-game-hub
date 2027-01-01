@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@steam/data-core": ["../../packages/data-core/src/index.ts"],
+      "@steam/data-core/*": ["../../packages/data-core/src/*"],
+      "@steam/shared": ["../../packages/shared/src/index.ts"],
+      "@steam/shared/*": ["../../packages/shared/src/*"],
+      "@steam/steamkit": ["../../packages/steamkit/src/index.ts"],
+      "@steam/steamkit/*": ["../../packages/steamkit/src/*"],
+      "@steam/steam-client": ["../../packages/steam-client/src/index.ts"],
+      "@steam/steam-client/*": ["../../packages/steam-client/src/*"],
+      "@steam/achievement-core": ["../../packages/achievement-core/src/index.ts"],
+      "@steam/career-core": ["../../packages/career-core/src/index.ts"],
+      "@steam/sync-core": ["../../packages/sync-core/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/**/*.test.tsx"]
+}

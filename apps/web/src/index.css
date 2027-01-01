@@ -1,0 +1,376 @@
+@import 'tailwindcss';
+
+/* ═══════════════════════════════════════════════
+   Steam Game Hub — Design System
+   Tailwind CSS v4 主题变量 + 自定义动画 + 工具类
+   融合 steam-dashboard 深色质感 + nice-today 玻璃态
+   ═══════════════════════════════════════════════ */
+
+@theme {
+  /* ── 基础色 (默认 light) ── */
+  --color-background: #f1f5f9;
+  --color-foreground: #1e293b;
+
+  /* 卡片/面板 */
+  --color-card: rgba(255, 255, 255, 0.92);
+  --color-card-solid: #ffffff;
+  --color-card-foreground: #1e293b;
+
+  /* 主色 — Steam 蓝 */
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+
+  /* 次级色 */
+  --color-secondary: #e2e8f0;
+  --color-secondary-foreground: #64748b;
+
+  /* 高亮/悬停 */
+  --color-accent: rgba(37, 99, 235, 0.08);
+  --color-accent-foreground: #1e293b;
+
+  /* 辅助文字 */
+  --color-muted-foreground: #64748b;
+
+  /* 边框 */
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(0, 0, 0, 0.15);
+
+  /* 功能色 */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0891b2;
+
+  /* ── 图表色板 ── */
+  --color-chart-1: #2563eb;
+  --color-chart-2: #059669;
+  --color-chart-3: #16a34a;
+  --color-chart-4: #d97706;
+  --color-chart-5: #9333ea;
+
+  /* ── 渐变色对 ── */
+  --color-gradient-blue-from: #3b82f6;
+  --color-gradient-blue-to: #1d4ed8;
+  --color-gradient-purple-from: #8b5cf6;
+  --color-gradient-purple-to: #6d28d9;
+  --color-gradient-emerald-from: #10b981;
+  --color-gradient-emerald-to: #047857;
+  --color-gradient-amber-from: #f59e0b;
+  --color-gradient-amber-to: #d97706;
+  --color-gradient-rose-from: #f43f5e;
+  --color-gradient-rose-to: #be123c;
+  --color-gradient-cyan-from: #06b6d4;
+  --color-gradient-cyan-to: #0e7490;
+
+  /* ── 侧边栏渐变背景 ── */
+  --color-sidebar-from: #ffffff;
+  --color-sidebar-to: #f8fafc;
+  --color-deep: #e2e8f0;
+  --color-bg-primary: #f8fafc;
+  --color-bg-secondary: #f1f5f9;
+
+  /* ── 动画 ── */
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-slide-up: slide-up 0.4s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-collapsible-down: collapsible-down 0.2s ease-out;
+  --animate-collapsible-up: collapsible-up 0.2s ease-out;
+
+  /* ── 阴影系统 ── */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow-glow-blue: 0 0 16px rgba(37, 99, 235, 0.15);
+}
+
+/* ═══════════════════════════════════════════════
+   Dark 主题覆盖
+   ═══════════════════════════════════════════════ */
+.dark {
+  --color-background: #0a0e17;
+  --color-foreground: #c7d5e0;
+
+  --color-card: rgba(22, 32, 44, 0.92);
+  --color-card-solid: #131c31;
+  --color-card-foreground: #c7d5e0;
+
+  --color-primary: #66c0f4;
+  --color-primary-foreground: #0a0e17;
+
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #8b939c;
+
+  --color-accent: rgba(102, 192, 244, 0.08);
+  --color-accent-foreground: #c7d5e0;
+
+  --color-muted-foreground: #55606d;
+
+  --color-border: rgba(102, 192, 244, 0.10);
+  --color-border-hover: rgba(102, 192, 244, 0.22);
+
+  --color-success: #1db954;
+  --color-warning: #f0ad4e;
+  --color-danger: #e74c3c;
+  --color-info: #06b6d4;
+
+  --color-chart-1: #66c0f4;
+  --color-chart-2: #06d6a0;
+  --color-chart-3: #1db954;
+  --color-chart-4: #f0ad4e;
+  --color-chart-5: #a855f7;
+
+  --color-sidebar-from: #1a2738;
+  --color-sidebar-to: #121c29;
+  --color-deep: #0a0e14;
+  --color-bg-primary: #0e141b;
+  --color-bg-secondary: #171a21;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-glow-blue: 0 0 16px rgba(102, 192, 244, 0.25);
+}
+
+/* ═══════════════════════════════════════════════
+   动画关键帧
+   ═══════════════════════════════════════════════ */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(102, 192, 244, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(102, 192, 244, 0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes collapsible-down {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 500px; opacity: 1; }
+}
+
+@keyframes collapsible-up {
+  from { max-height: 500px; opacity: 1; }
+  to { max-height: 0; opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   基础重置
+   ═══════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ═══ 自定义滚动条 ═══ */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.35);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(102, 192, 244, 0.15);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 192, 244, 0.3);
+}
+
+/* ═══════════════════════════════════════════════
+   工具类
+   ═══════════════════════════════════════════════ */
+
+/* 渐变背景 */
+.bg-gradient-blue { background: linear-gradient(135deg, var(--color-gradient-blue-from), var(--color-gradient-blue-to)); }
+.bg-gradient-purple { background: linear-gradient(135deg, var(--color-gradient-purple-from), var(--color-gradient-purple-to)); }
+.bg-gradient-emerald { background: linear-gradient(135deg, var(--color-gradient-emerald-from), var(--color-gradient-emerald-to)); }
+.bg-gradient-amber { background: linear-gradient(135deg, var(--color-gradient-amber-from), var(--color-gradient-amber-to)); }
+.bg-gradient-rose { background: linear-gradient(135deg, var(--color-gradient-rose-from), var(--color-gradient-rose-to)); }
+.bg-gradient-cyan { background: linear-gradient(135deg, var(--color-gradient-cyan-from), var(--color-gradient-cyan-to)); }
+
+/* 侧边栏渐变背景 */
+.bg-sidebar {
+  background: linear-gradient(180deg, var(--color-sidebar-from) 0%, var(--color-sidebar-to) 100%);
+}
+
+/* 卡片悬浮效果 */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-hover);
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card-hover);
+}
+.dark .glass-card {
+  background: rgba(22, 32, 44, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.dark .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* 发光边框 */
+.glow-border {
+  box-shadow: 0 0 12px rgba(102, 192, 244, 0.15);
+}
+
+/* 加载骨架闪烁 */
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, #131c31 25%, #1e293b 50%, #131c31 75%);
+}
+
+/* 文字渐变 */
+.text-gradient-blue {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #66c0f4, #06d6a0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 网格背景纹理 */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.dark .grid-bg {
+  background-image:
+    linear-gradient(rgba(102, 192, 244, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 192, 244, 0.03) 1px, transparent 1px);
+}
+
+/* 动画工具类 */
+.animate-fade-in { animation: fade-in 0.3s ease-out; }
+.animate-slide-up { animation: slide-up 0.4s ease-out; }
+.animate-scale-in { animation: scale-in 0.2s ease-out; }
+.animate-fadeInUp { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate-collapsible-down { animation: collapsible-down 0.2s ease-out; }
+.animate-collapsible-up { animation: collapsible-up 0.2s ease-out; }
+
+/* 隐藏滚动条 */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* 无障碍焦点 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+  color: var(--color-foreground);
+}
+.dark ::selection {
+  background: rgba(102, 192, 244, 0.3);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════
+   prefers-reduced-motion — 尊重用户减少动画偏好
+   ═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-shimmer,
+  .animate-pulse-glow,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-fadeInUp {
+    animation: none !important;
+  }
+
+  .glass-card,
+  .card-hover {
+    transition: none !important;
+  }
+}

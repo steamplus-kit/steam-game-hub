@@ -1,0 +1,43 @@
+{
+  "name": "steam-game-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Steam Game Hub — 本地优先的 Steam 游戏库、消费与游玩数据分析桌面应用",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/steamplus-kit/steam-game-hub.git"
+  },
+  "homepage": "https://github.com/steamplus-kit/steam-game-hub#readme",
+  "bugs": {
+    "url": "https://github.com/steamplus-kit/steam-game-hub/issues"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @steam/web dev",
+    "build": "pnpm build:packages && pnpm --filter @steam/web build",
+    "build:packages": "pnpm -r --filter \"./packages/**\" build",
+    "pack:offline": "node scripts/pack-offline.mjs",
+    "typecheck": "pnpm build:packages && pnpm -r --filter \"./packages/**\" --if-present run typecheck && pnpm --filter @steam/web typecheck",
+    "test": "pnpm -r --filter \"./packages/**\" --if-present run test && pnpm --filter @steam/web test",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "tauri:dev": "pnpm --filter @steam/web tauri dev",
+    "tauri:build": "pnpm --filter @steam/web tauri build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "prettier": "^3.3.3",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.18.1+sha512.77a884a165cbba2d8d1c19e3b4880eee6d2fcabd0d879121e282196b80042351d5eb3ca0935fa599da1dc51265cc68816ad2bddd2a2de5ea9fdf92adbec7cd34"
+}

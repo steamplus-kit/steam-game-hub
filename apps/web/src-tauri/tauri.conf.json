@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Steam Game Hub",
+  "version": "1.0.0",
+  "identifier": "com.steampluskit.steamgamehub",
+  "build": {
+    "beforeDevCommand": "pnpm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "pnpm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Steam Game Hub",
+        "width": 1900,
+        "height": 1200,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:4871 https://api.steampowered.com https://store.steampowered.com https://steamcommunity.com https://steamcdn-a.akamaihd.net https://avatars.steamstatic.com https://cdn.akamai.steamstatic.com; img-src 'self' https://steamcdn-a.akamaihd.net https://avatars.steamstatic.com https://cdn.akamai.steamstatic.com asset: https://asset.localhost data:; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    }
+  }
+}

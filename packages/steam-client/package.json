@@ -1,0 +1,62 @@
+{
+  "name": "@steam/steam-client",
+  "version": "0.1.0",
+  "description": "Steam CM Protocol 客户端 - 基于 node-steam-user 的游戏模拟、挂卡、PICS 访问",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./gaming": {
+      "types": "./dist/gaming/index.d.ts",
+      "import": "./dist/gaming/index.js"
+    },
+    "./auth": {
+      "types": "./dist/auth/index.d.ts",
+      "import": "./dist/auth/index.js"
+    },
+    "./pics": {
+      "types": "./dist/pics/index.d.ts",
+      "import": "./dist/pics/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "steam",
+    "steamkit",
+    "steam-client",
+    "card-farming",
+    "idle",
+    "cm-protocol"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "steam-user": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

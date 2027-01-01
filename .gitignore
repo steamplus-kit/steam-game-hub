@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+release/
+dist/
+build/
+*.tsbuildinfo
+apps/web/src-tauri/target/
+apps/web/src-tauri/gen/
+
+# Test / coverage
+coverage/
+
+# Local data & secrets
+.env
+.env.local
+.env.*.local
+steam-auth-data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
