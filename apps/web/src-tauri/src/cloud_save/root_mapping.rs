@@ -15,6 +15,7 @@ use std::path::PathBuf;
 /// 数值对应 remotecache.vdf 中 `root` 字段的值
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[repr(u32)]
 pub enum FileRoot {
     /// 0 — 默认根目录: `{steam_path}/userdata/{account_id}/`
     ///

@@ -802,7 +802,8 @@ pub fn check_file_conflict(
         }
     }
 
-    let base_path = resolve_root_path(file.root, &context, Some(app_id))?;
+    let base_path = resolve_root_path(file.root, &context, Some(app_id))
+        .map_err(|e| format!("解析 Root {} 路径失败: {}", file.root, e))?;
 
     let local_path = base_path.join(file_path);
     let (local_exists, local_sha, local_mtime) = if local_path.exists() {
