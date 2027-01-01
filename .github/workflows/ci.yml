@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -34,3 +38,55 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  build-tauri:
+    name: Build Tauri installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bundles: nsis,msi
+          - os: macos-latest
+            bundles: dmg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/web/src-tauri
+          cache-on-failure: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # tauri.conf.json 的 beforeBuildCommand 只构建 apps/web，需先构建 workspace 依赖包
+      - name: Build workspace packages and frontend
+        run: pnpm build
+
+      - name: Build Tauri desktop bundles
+        run: pnpm --filter @steam/web tauri build --bundles ${{ matrix.bundles }}
+
+      - name: Upload desktop installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: steam-game-hub-${{ matrix.os }}-installer
+          path: |
+            apps/web/src-tauri/target/release/bundle/**/*.msi
+            apps/web/src-tauri/target/release/bundle/**/*.exe
+            apps/web/src-tauri/target/release/bundle/**/*.dmg
+          if-no-files-found: error
+          retention-days: 14
