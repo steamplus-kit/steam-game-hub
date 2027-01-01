@@ -201,6 +201,9 @@ function DualFriendCompare({
   }
 
   const { myStats, friendStats, commonGames } = comparison;
+  if (!myStats || !friendStats) {
+    return <div className="py-8 text-center text-sm text-gray-500">暂无统计数据</div>;
+  }
 
   return (
     <div className="space-y-4">
@@ -417,7 +420,7 @@ async function fetchFriendStatsFromApi(
   try {
     const [ownedGames, recentlyPlayed] = await Promise.all([
       client.getOwnedGames(steamId).catch(() => [] as SteamOwnedGame[]),
-      client.getRecentlyPlayedGames(steamId, 10).catch(() => ({ games: [] }) as SteamRecentlyPlayedGamesResponse),
+      client.getRecentlyPlayedGames(steamId, 10).catch(() => ({ total_count: 0, games: [] }) as SteamRecentlyPlayedGamesResponse),
     ]);
 
     const totalPlayMinutes = ownedGames.reduce((sum, g) => sum + (g.playtime_forever || 0), 0);

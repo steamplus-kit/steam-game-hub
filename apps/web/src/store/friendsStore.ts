@@ -55,6 +55,7 @@ function cacheRecordToFriendRecord(cache: FriendCacheRecord): FriendRecord {
     steamid: cache.steam_id,
     name: cache.name,
     avatar: cache.avatar_small || cache.avatar_medium || cache.avatar_full || '',
+    avatarSmall: cache.avatar_small,
     avatarMedium: cache.avatar_medium,
     avatarFull: cache.avatar_full,
     profileUrl: cache.profile_url,

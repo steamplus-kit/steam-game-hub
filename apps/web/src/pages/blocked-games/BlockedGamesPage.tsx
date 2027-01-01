@@ -34,7 +34,7 @@ function KpiCard({ icon: Icon, label, value, color, bg, onClick, active }: {
   );
 }
 
-function GameCard({ game }: { game: import('../services/blocked-games-service').BlockedGame }) {
+function GameCard({ game }: { game: import('../../services/blocked-games-service').BlockedGame }) {
   const cfg = BLOCK_TYPE_CONFIG[game.blockType];
   const Icon = cfg.icon;
   return (
@@ -136,7 +136,7 @@ export default function BlockedGamesPage() {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input type="text" placeholder="搜索游戏名称或 AppID..." value={filters.search} onChange={(e) => setFilters({ search: e.target.value })} className="h-9 w-full rounded-lg border bg-background pl-9 pr-3 text-sm" />
           </div>
-          <select value={filters.sortBy} onChange={(e) => setFilters({ sortBy: e.target.value as BlockedFilters['sortBy'] })} className="h-9 rounded-lg border bg-background px-3 text-sm">
+          <select value={filters.sortBy} onChange={(e) => setFilters({ sortBy: e.target.value as (typeof filters)['sortBy'] })} className="h-9 rounded-lg border bg-background px-3 text-sm">
             <option value="ownerPercentage">按拥有率</option>
             <option value="name">按名称</option>
             <option value="blockType">按类型</option>

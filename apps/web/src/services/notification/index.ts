@@ -16,8 +16,6 @@
  * ```
  */
 
-import { getNotificationService } from './core';
-import { createBuiltinTriggers } from './triggers';
 
 export { getNotificationService, resetNotificationService } from './core';
 export type {

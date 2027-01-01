@@ -318,6 +318,8 @@ export interface FriendRecord {
   name: string;
   /** 头像 URL */
   avatar: string;
+  /** 小尺寸头像 URL */
+  avatarSmall?: string;
   /** 中等尺寸头像 URL */
   avatarMedium?: string;
   /** 全尺寸头像 URL */
@@ -344,6 +346,8 @@ export interface FriendRecord {
   vacBanned?: boolean;
   /** VAC 封禁次数 */
   vacCount?: number;
+  /** 游戏封禁次数 */
+  gameBanCount?: number;
   /** 账号封禁状态 */
   communityBanned?: boolean;
   /** 最后更新时间戳（ms） */

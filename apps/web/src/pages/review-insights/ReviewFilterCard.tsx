@@ -1,4 +1,3 @@
-import React from 'react';
 import type { GameRecord, ReviewRecord } from '../../db/types';
 import { Card, CardContent } from '../../components/ui/card';
 import { ThumbsUp, MessageSquare, TrendingUp } from 'lucide-react';

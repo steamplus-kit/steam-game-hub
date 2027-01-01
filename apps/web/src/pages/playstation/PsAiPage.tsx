@@ -257,20 +257,6 @@ const GAMING_STATS = {
 
 // ─── 子组件 ───
 
-/** 加载骨架屏 */
-function SkeletonCard({ className }: { className?: string }) {
-  return (
-    <div className={cn('animate-pulse rounded-xl border border-border bg-card p-6', className)}>
-      <div className="h-4 w-1/3 rounded bg-foreground/10" />
-      <div className="mt-4 h-3 w-2/3 rounded bg-foreground/10" />
-      <div className="mt-6 space-y-3">
-        <div className="h-3 w-full rounded bg-foreground/10" />
-        <div className="h-3 w-4/5 rounded bg-foreground/10" />
-      </div>
-    </div>
-  );
-}
-
 /** AI 分析加载动画 */
 function AiAnalyzingOverlay() {
   return (
@@ -440,16 +426,6 @@ function RadarChart({ data, size = 280 }: { data: PlayStyleData; size?: number }
       x: center + r * Math.cos(angle),
       y: center + r * Math.sin(angle),
     };
-  }
-
-  /** 生成多边形路径 */
-  function polygonPath(values: number[]) {
-    return values
-      .map((v, i) => {
-        const p = getPoint(i, v);
-        return `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`;
-      })
-      .join(' ') + ' Z';
   }
 
   const dataValues = labels.map((l) => data[l.key]);
@@ -884,18 +860,13 @@ function HabitStatCard({
 // ─── 主页面 ───
 
 export default function PsAiPage() {
-  const { user, ready } = usePlatformContext();
+  const { ready } = usePlatformContext();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1800);
     return () => clearTimeout(timer);
   }, []);
-
-  const hourlyMaxMinutes = useMemo(
-    () => Math.max(...MOCK_HOURLY_ACTIVITY.map((d) => d.minutes)),
-    [],
-  );
 
   const peakHour = useMemo(
     () => MOCK_HOURLY_ACTIVITY.reduce((max, d) => (d.minutes > max.minutes ? d : max), MOCK_HOURLY_ACTIVITY[0]),

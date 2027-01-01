@@ -349,13 +349,6 @@ export default function ConsumptionReportPage() {
       .filter(g => !cdkSearch || g.name.toLowerCase().includes(cdkSearch.toLowerCase()));
   }, [computed.cdkGames, cdkSearch]);
 
-  // ── 月度趋势数据（来自缓存） ──
-
-  const monthlyTrend = useMemo(
-    () => computed.monthlyTrend,
-    [computed.monthlyTrend],
-  );
-
   // ── 趋势频率切换（daily / weekly / monthly / 6 months / all） ──
 
   const [trendMode, setTrendMode] = useState<TrendMode>('monthly');

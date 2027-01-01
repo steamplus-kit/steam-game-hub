@@ -436,7 +436,6 @@ function GameCardMini({
   game,
   isSelected,
   onSelect,
-  onToggleFavorite,
 }: {
   game: GameRecord;
   isSelected: boolean;
@@ -509,7 +508,6 @@ function GameListRow({
   game,
   isSelected,
   onSelect,
-  onToggleFavorite,
 }: {
   game: GameRecord;
   isSelected: boolean;

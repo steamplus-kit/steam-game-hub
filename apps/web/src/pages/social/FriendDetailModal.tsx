@@ -15,7 +15,7 @@ import { useFriendMonitorStore, useFriendsStore } from '../../store';
 import { getFriendStatusMonitor, formatPlayDuration } from '../../services/friend-status-monitor';
 import { cn } from '../../lib/utils';
 import type { FriendRecord, FriendActivityRecord, FriendPlayStats } from '../../db/types';
-import { X, Copy, Check, ExternalLink, Shield, ShieldAlert, Gamepad2, Clock, Calendar, Trophy, BarChart3, Activity, Star, Layers, ArrowLeftRight, Users, Gamepad, MonitorPlay, TrendingUp, Link2, RefreshCw, AlertCircle } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, Shield, ShieldAlert, Gamepad2, Clock, Calendar, Trophy, BarChart3, Activity, Star, Layers, ArrowLeftRight, Users, Gamepad, MonitorPlay, TrendingUp, Link2 } from 'lucide-react';
 import { getStatusText, getStatusDotColor, getStatusTagClass, getFriendDays, getDaysColor, getFlagSvg, getVacBanStatus, getVacBanText } from './friend-utils';
 
 // ═════ 类型 ═════
@@ -74,34 +74,6 @@ function formatUnixDate(timestamp?: number): string {
 function getGameCoverUrl(appId?: string): string {
   if (!appId) return '';
   return `https://cdn.akamai.steamstatic.com/steam/apps/${appId}/header.jpg`;
-}
-
-/** Section 加载占位（参考 nice-today-2.0 风格） */
-function SectionLoader({ text }: { text: string }) {
-  return (
-    <div className="flex items-center justify-center gap-2 py-8 text-muted-foreground">
-      <RefreshCw className="h-4 w-4 animate-spin" />
-      <span className="text-xs">{text}</span>
-    </div>
-  );
-}
-
-/** Section 错误占位（参考 nice-today-2.0 风格） */
-function SectionError({ message, onRetry }: { message: string; onRetry?: () => void }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-2 py-6">
-      <AlertCircle className="h-5 w-5 text-amber-400/60" />
-      <span className="text-xs text-muted-foreground text-center px-4">{message}</span>
-      {onRetry && (
-        <button
-          onClick={onRetry}
-          className="mt-1 rounded-lg bg-cyan-500/10 px-3 py-1 text-xs text-cyan-400 hover:bg-cyan-500/20 transition-colors"
-        >
-          重试
-        </button>
-      )}
-    </div>
-  );
 }
 
 // ═════ Tab 定义 ═════

@@ -254,7 +254,7 @@ function GameCardList({ game }: { game: PsGame }) {
 // ─── 主页面 ───
 
 export default function PsLibraryPage() {
-  const { platform, user, ready } = usePlatformContext();
+  const { user, ready } = usePlatformContext();
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');

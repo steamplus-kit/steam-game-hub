@@ -487,22 +487,18 @@ export function SpendingOverview() {
       if (!amount) return;
 
       let key: string;
-      let label: string;
       if (trendMode === 'daily' || trendMode === '6months') {
         // 按日聚合
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
         key = `${y}-${m}-${day}`;
-        label = `${parseInt(m)}/${parseInt(day)}`;
       } else if (trendMode === 'weekly') {
         // 按周聚合
         key = isoWeekKey(d);
-        label = key;
       } else {
         // monthly / all — 按月聚合
         key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        label = `${parseInt(key.split('-')[1])}月`;
       }
       map.set(key, (map.get(key) || 0) + amount);
     });

@@ -367,7 +367,7 @@ function main() {
     generatedBy: 'scripts/pack-offline.mjs',
     node: process.version,
     pnpm: pnpm(['-v']).stdout.trim(),
-    packages: packed.map(({ _tgzPath, _packedJson, ...rest }) => rest),
+    packages: packed.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith('_')))),
     verify: verifyResult,
   };
   const manifestFile = 'manifest.json';

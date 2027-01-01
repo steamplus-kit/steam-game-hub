@@ -82,7 +82,7 @@ function SoundtrackCard({ item }: { item: SoundtrackItem }) {
         {/* 年龄限制标签 */}
         {showAgeRating && (
           <div className="absolute left-14 top-3">
-            <Badge variant="destructive" className="bg-red-500/80 text-[10px]">
+            <Badge variant="danger" className="bg-red-500/80 text-[10px]">
               {item.requiredAge}+
             </Badge>
           </div>

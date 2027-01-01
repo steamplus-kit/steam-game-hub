@@ -127,7 +127,7 @@ export const useTransactionStore = create<TransactionStoreState>((set, get) => (
       await bulkPutWithPlatform('licenses', licResult.unique, ctx.platform, ctx.userId);
     }
 
-    set({ transactions: txResult.unique, licenses: licResult.unique });
+    set({ transactions: txResult.unique as TransactionRecord[], licenses: licResult.unique as LicenseRecord[] });
 
     return {
       transactions: txResult.removed,

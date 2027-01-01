@@ -89,7 +89,7 @@ function ensureService(): NotificationService {
   return _service;
 }
 
-export const useNotificationStore = create<NotificationStoreState>((set, get) => ({
+export const useNotificationStore = create<NotificationStoreState>((set, _get) => ({
   config: { ...DEFAULT_NOTIFICATION_CONFIG },
   history: [],
   initialized: false,

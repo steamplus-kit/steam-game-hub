@@ -37,7 +37,6 @@ interface TrophyGame {
 
 type FilterTier = 'all' | keyof typeof TROPHY_TIERS;
 type FilterRarity = 'all' | 'ultra_rare' | 'very_rare' | 'rare' | 'common';
-type SortBy = 'earnedAt' | 'rarity' | 'game' | 'tier';
 
 // ─── 模拟数据 ───
 

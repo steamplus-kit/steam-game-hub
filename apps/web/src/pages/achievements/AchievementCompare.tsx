@@ -20,7 +20,6 @@ import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
-import { Progress } from '../../components/ui/progress';
 import { useAchievementStore } from '../../store/achievementStore';
 import { FeatureGate } from '../../components/FeatureGate';
 import {
@@ -41,31 +40,6 @@ interface CompareSource {
   label: string;
   /** 成就记录 */
   records: AchievementRecord[];
-}
-
-// ═══ 工具函数 ═══
-
-/** 格式化 Unix 时间戳（秒）为本地日期字符串 */
-function formatTimestamp(timestamp: number): string {
-  if (!timestamp) return '';
-  const date = new Date(timestamp * 1000);
-  return date.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  });
-}
-
-/** 获取比较判定的中文标签 */
-function getWinnerLabel(winner: 'A' | 'B' | 'tie', labelA: string, labelB: string): string {
-  if (winner === 'tie') return '持平';
-  return winner === 'A' ? labelA : labelB;
-}
-
-/** 获取比较判定的颜色 */
-function getWinnerColor(winner: 'A' | 'B' | 'tie'): string {
-  if (winner === 'tie') return 'text-muted-foreground';
-  return 'text-amber-400';
 }
 
 // ═══ 子组件 ═══

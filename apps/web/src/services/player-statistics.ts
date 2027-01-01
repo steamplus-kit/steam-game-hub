@@ -11,6 +11,27 @@
  */
 
 import type { GameRecord, PlayerRecord, AchievementRecord, PlaytimeRecord } from '../db/types';
+import type { PlaytimeSummaryRecord } from '../store/playtimeStore';
+
+/**
+ * 将后端时长汇总记录转换为统一的 PlaytimeRecord 结构，
+ * 供玩家统计（时间线 / 年度估算）消费。
+ */
+export function toPlaytimeRecords(records: PlaytimeSummaryRecord[]): PlaytimeRecord[] {
+  return records.map((r) => ({
+    appId: r.app_id,
+    name: r.app_name ?? '',
+    foreverMinutes: r.total_playtime ?? 0,
+    foreverHours: (r.total_playtime ?? 0) / 60,
+    twoWeeksMinutes: 0,
+    twoWeeksHours: 0,
+    lastPlayedTimestamp: Math.floor((r.last_api_sync ?? 0) / 1000),
+    lastPlayedDate: '',
+    recordDate: '',
+    updatedAt: r.last_api_sync ?? 0,
+    source: 'steam-api',
+  }));
+}
 
 // ═══════════════════════════════════════════════════════
 // 类型定义

@@ -42,6 +42,7 @@ import {
   formatSteamLevel,
   formatDateCN,
   calculateAccountAge,
+  toPlaytimeRecords,
 } from '@/services/player-statistics';
 import type { PlayerStatsOverview } from '@/services/player-statistics';
 
@@ -74,7 +75,7 @@ function PlayerStatisticsContent() {
 
   /* ── 统计数据计算 ── */
   const stats: PlayerStatsOverview = useMemo(() => {
-    return buildPlayerStatsOverview(player, games, achievementRecords, summaryRecords);
+    return buildPlayerStatsOverview(player, games, achievementRecords, toPlaytimeRecords(summaryRecords));
   }, [player, games, achievementRecords, summaryRecords]);
 
   /* ── 玩家状态 ── */
@@ -157,7 +158,7 @@ function PlayerStatisticsContent() {
                     </span>
                   )}
                   {stats.vacBanned && (
-                    <Badge variant="destructive" className="text-xs">
+                    <Badge variant="danger" className="text-xs">
                       VAC 封禁
                     </Badge>
                   )}
@@ -429,7 +430,7 @@ function PlayerStatisticsContent() {
             <CardContent>
               {stats.topGenres.length > 0 ? (
                 <div className="space-y-3">
-                  {stats.topGenres.slice(0, 5).map(({ genre, count, playtime }, i) => {
+                  {stats.topGenres.slice(0, 5).map(({ genre, count }, i) => {
                     const pct = Math.round((count / stats.totalGames) * 100);
                     const colors = [
                       'from-blue-500 to-cyan-500',

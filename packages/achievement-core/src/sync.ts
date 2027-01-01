@@ -335,7 +335,13 @@ export async function batchSyncAchievements(
 export async function buildIncrementalCandidates(
   client: SteamClientLike,
   ownedGames: { appid: number; name: string; playtime_forever: number }[],
-  existingRecords: AchievementRecordLike[],
+  existingRecords: Array<{
+    appId: number;
+    unlocked: number;
+    total: number;
+    syncedAt?: number;
+    updatedAt?: number;
+  }>,
   options?: { staleDays?: number },
 ): Promise<AchievementSyncCandidate[]> {
   const staleDays = options?.staleDays ?? STALE_DAYS_DEFAULT;
@@ -375,10 +381,8 @@ export async function buildIncrementalCandidates(
     }
 
     // P2: 距上次同步超过 staleDays → 低优先级刷新
-    // 兼容 syncedAt（AchievementRecordLike）和 updatedAt（AchievementRecord）
-    const syncTime = (record as AchievementRecordLike & { updatedAt?: number }).syncedAt
-      ?? (record as AchievementRecordLike & { updatedAt?: number }).updatedAt
-      ?? 0;
+    // 兼容 syncedAt（AchievementRecordLike）和 updatedAt（本地 AchievementRecord）
+    const syncTime = record.syncedAt ?? record.updatedAt ?? 0;
     if (syncTime < staleThreshold) {
       candidates.push({ appId: game.appid, name: game.name, priority: 2, reason: 'stale' });
     }

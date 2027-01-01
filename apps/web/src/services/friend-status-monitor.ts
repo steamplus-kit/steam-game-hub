@@ -174,6 +174,25 @@ export interface FriendPlayRankingItem {
   lastPlayTime: number;
 }
 
+/** 好友排行内部累加器（仅计算阶段使用，输出时转换为 FriendPlayRankingItem） */
+interface FriendPlayAccumulator {
+  steamId: string;
+  friendName: string;
+  totalMinutes: number;
+  sessionCount: number;
+  gameMinutes: Map<string, { gameName: string; minutes: number }>;
+  lastPlayTime: number;
+}
+
+/** 游戏热度内部累加器（输出时转换为 GamePlayRankingItem） */
+interface GamePlayAccumulator {
+  gameId: string;
+  gameName: string;
+  totalMinutes: number;
+  uniquePlayers: Set<string>;
+  sessionCount: number;
+}
+
 /** 游戏热度排行项 */
 export interface GamePlayRankingItem {
   gameId: string;
@@ -221,7 +240,7 @@ function detectStatusChanges(
         if (current.gameId) {
           events.push({
             steamId, friendName: name, friendAvatar: avatar,
-            eventType: 'start_game', gameId: current.gameId, gameName: current.gameName, timestamp: now,
+            eventType: 'start_game', gameId: current.gameId ?? undefined, gameName: current.gameName ?? undefined, timestamp: now,
           });
         }
       }
@@ -244,7 +263,7 @@ function detectStatusChanges(
       events.push({
         steamId, friendName: name, friendAvatar: avatar,
         eventType: 'end_game',
-        gameId: old.gameId, gameName: old.gameName || undefined,
+        gameId: old.gameId ?? undefined, gameName: old.gameName || undefined,
         playDuration: Math.max(0, duration),
         timestamp: now,
       });
@@ -261,7 +280,7 @@ function detectStatusChanges(
           s.endTime !== null && (now - s.endTime!) < GAME_FLUCTUATION_WINDOW,
       );
 
-      if (recentEnd && current.gameId === old.prevGameId) {
+      if (recentEnd) {
         // 网络波动，跳过
         continue;
       }
@@ -270,9 +289,9 @@ function detectStatusChanges(
         events.push({
           steamId, friendName: name, friendAvatar: avatar,
           eventType: 'end_game',
-          gameId: old.gameId, gameName: old.gameName || undefined,
+          gameId: old.gameId ?? undefined, gameName: old.gameName || undefined,
           playDuration: duration,
-          prevGameId: current.gameId, prevGameName: current.gameName || undefined,
+          prevGameId: current.gameId ?? undefined, prevGameName: current.gameName || undefined,
           timestamp: now,
         });
       }
@@ -280,15 +299,15 @@ function detectStatusChanges(
       events.push({
         steamId, friendName: name, friendAvatar: avatar,
         eventType: 'change_game',
-        gameId: current.gameId, gameName: current.gameName || undefined,
-        prevGameId: old.gameId, prevGameName: old.gameName || undefined,
+        gameId: current.gameId ?? undefined, gameName: current.gameName || undefined,
+        prevGameId: old.gameId ?? undefined, prevGameName: old.gameName || undefined,
         timestamp: now,
       });
     } else if (!wasPlaying && isPlaying) {
       // 开始游戏
       events.push({
         steamId, friendName: name, friendAvatar: avatar,
-        eventType: 'start_game', gameId: current.gameId, gameName: current.gameName, timestamp: now,
+        eventType: 'start_game', gameId: current.gameId ?? undefined, gameName: current.gameName ?? undefined, timestamp: now,
       });
     }
 
@@ -332,8 +351,6 @@ export class FriendStatusMonitor {
   /** 游玩会话记录 */
   private playSessions: PlaySession[] = [];
 
-  /** 轮询定时器 */
-  private pollTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** 是否正在运行 */
   private _running = false;
@@ -341,8 +358,6 @@ export class FriendStatusMonitor {
   /** 状态变更回调 */
   private onStatusChange: ((events: StatusChangeEvent[]) => void) | null = null;
 
-  /** 初始化标志（首次轮询不推送通知） */
-  private initialized = false;
 
   /** 脏标志 */
   private _dirty = false;
@@ -364,7 +379,7 @@ export class FriendStatusMonitor {
   }
 
   /** 设置状态变更回调 */
-  setOnStatusChange(callback: (events: StatusChangeEvent[]) => void): void {
+  setOnStatusChange(callback: ((events: StatusChangeEvent[]) => void) | null): void {
     this.onStatusChange = callback;
   }
 
@@ -416,7 +431,6 @@ export class FriendStatusMonitor {
     }
 
     this.snapshots = snapshots;
-    this.initialized = true;
     this.markDirty();
     console.info(`[FriendStatusMonitor] 静默初始化完成，已建立 ${snapshots.size} 位好友状态基线`);
   }
@@ -845,7 +859,7 @@ export class FriendStatusMonitor {
     const cutoff = Date.now() - days * 24 * 3600 * 1000;
 
     // 按好友聚合游玩时长
-    const statsMap = new Map<string, FriendPlayRankingItem>();
+    const statsMap = new Map<string, FriendPlayAccumulator>();
 
     for (const session of this.playSessions) {
       // 只统计指定时间范围内的会话
@@ -909,7 +923,7 @@ export class FriendStatusMonitor {
    */
   getGameRanking(days: number = 7): GamePlayRankingItem[] {
     const cutoff = Date.now() - days * 24 * 3600 * 1000;
-    const gameMap = new Map<string, GamePlayRankingItem>();
+    const gameMap = new Map<string, GamePlayAccumulator>();
 
     for (const session of this.playSessions) {
       if (session.startTime < cutoff) continue;
@@ -1010,7 +1024,6 @@ export class FriendStatusMonitor {
     this.playSessions = [];
     this.snapshots.clear();
     this.gameStartTimes.clear();
-    this.initialized = false;
     this.forcePersist();
   }
 

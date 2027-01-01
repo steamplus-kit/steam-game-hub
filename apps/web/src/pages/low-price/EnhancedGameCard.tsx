@@ -63,7 +63,6 @@ export const EnhancedGameCard = memo(function EnhancedGameCard({
     publisher,
     isFavorite,
     cheapestRegionCode,
-    cheapestRegionPrice,
     isProxyPurchasable,
     isAtHistoricalLow,
     topRegionPrices,

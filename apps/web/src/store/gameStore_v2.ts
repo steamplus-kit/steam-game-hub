@@ -180,14 +180,14 @@ export const useGameStore = create<GameStoreState>()(
             cn: game.name?.cn,
             en: game.name?.en,
           },
-          playtime: game.playtime?.forever || 0,
-          playtimeTwoWeeks: game.playtime?.twoWeeks || 0,
-          type: game.type,
-          genres: game.genres?.join(','),
-          publisher: game.publisher,
-          developer: game.developer,
-          releaseDate: game.releaseDate,
-          rating: game.rating,
+          playtime: game.extensions?.playtime?.foreverMinutes || 0,
+          playtimeTwoWeeks: game.extensions?.playtime?.twoWeeksMinutes || 0,
+          type: game.metadata?.type,
+          genres: game.metadata?.genres?.join(','),
+          publisher: game.metadata?.publishers?.join(', '),
+          developer: game.metadata?.developers?.join(', '),
+          releaseDate: game.metadata?.releaseDate,
+          rating: game.metadata?.rating,
         }));
 
         const result = await importGames(tenant, games, source);
@@ -364,7 +364,7 @@ export function filterGames(
   // 评分筛选
   if (filters.minRating !== null) {
     filtered = filtered.filter(
-      (game) => game.rating !== null && game.rating >= filters.minRating!
+      (game) => game.rating != null && game.rating >= filters.minRating!
     );
   }
 

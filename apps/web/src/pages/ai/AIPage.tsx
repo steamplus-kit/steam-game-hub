@@ -12,10 +12,12 @@ import {
   generatePreferenceRadar,
   generateHabitsRadar,
   generateValueRadar,
+} from '@steam/steamkit/ai';
+import {
   RadarChart,
   ReportSection,
   AnalysisLoading,
-} from '@steam/steamkit/ai';
+} from '@steam/steamkit/ai/components';
 import type {
   LibraryGameEntry,
   TransactionEntry,

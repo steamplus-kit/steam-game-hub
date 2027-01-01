@@ -354,13 +354,13 @@ export async function fetchGamesPriceAnalytics(
   const rates: Record<string, number> = {};
   try {
     const cnyRate = await getRateToCNY('CNY');
-    rates['CNY'] = cnyRate;
+    rates['CNY'] = cnyRate ?? 1;
     const usdRate = await getRateToCNY('USD');
-    rates['USD'] = usdRate;
+    rates['USD'] = usdRate ?? 1;
     // 预取更多货币
     for (const currency of ['TRY', 'ARS', 'RUB', 'INR', 'BRL', 'UAH', 'KZT', 'EUR', 'GBP', 'JPY', 'HKD']) {
       try {
-        rates[currency] = await getRateToCNY(currency);
+        rates[currency] = (await getRateToCNY(currency)) ?? 1;
       } catch {
         rates[currency] = 1;
       }

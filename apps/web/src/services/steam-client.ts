@@ -251,11 +251,18 @@ export class SteamClient {
     return players[0] || null;
   }
 
-  async getRecentlyPlayedGames(steamId?: string, count?: number): Promise<SteamRecentlyPlayedGamesResponse> {
+  async getRecentlyPlayedGames(count?: number): Promise<SteamRecentlyPlayedGamesResponse>;
+  async getRecentlyPlayedGames(steamId?: string, count?: number): Promise<SteamRecentlyPlayedGamesResponse>;
+  async getRecentlyPlayedGames(
+    steamIdOrCount?: string | number,
+    count?: number,
+  ): Promise<SteamRecentlyPlayedGamesResponse> {
+    const steamId = typeof steamIdOrCount === 'string' ? steamIdOrCount : undefined;
+    const effectiveCount = typeof steamIdOrCount === 'number' ? steamIdOrCount : count;
     const targetSteamId = steamId || this.steamId;
     if (this.transport) {
       const params: Record<string, unknown> = { steamid: targetSteamId };
-      if (count && count > 0) params.count = count;
+      if (effectiveCount && effectiveCount > 0) params.count = effectiveCount;
       return this.callViaTransport<SteamRecentlyPlayedGamesResponse>(
         'IPlayerService',
         'GetRecentlyPlayedGames',
@@ -264,7 +271,7 @@ export class SteamClient {
       );
     }
 
-    return this.client!.getRecentlyPlayedGames(targetSteamId, count);
+    return this.client!.getRecentlyPlayedGames(targetSteamId, effectiveCount);
   }
 
   async getSteamLevel(): Promise<number> {

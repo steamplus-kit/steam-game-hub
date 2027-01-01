@@ -305,7 +305,7 @@ export function LevelDistribution({ levelDist }: { levelDist: Record<number, num
 }
 
 /* ── 分类统计 ── */
-export function CategoryOverview({ classified, stats }: {
+export function CategoryOverview({ classified }: {
   classified: ClassifiedBadges;
   stats: ReturnType<typeof computeBadgeStats>;
 }) {

@@ -911,7 +911,8 @@ function CloudSavePage() {
   const getAppName = useCallback(
     (appId: number): string => {
       const game = games.find((g) => g.appId === appId);
-      return game?.name || `App ${appId}`;
+      const name = typeof game?.name === 'string' ? game.name : game?.name?.cn || game?.name?.en;
+      return name || `App ${appId}`;
     },
     [games]
   );

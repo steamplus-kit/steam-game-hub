@@ -725,7 +725,7 @@ function TrendItem({ icon: Icon, label, value, comparison, comparisonColor, dela
 // ─── 主页面 ───
 
 export default function PsSpendingPage() {
-  const { platform, user, ready } = usePlatformContext();
+  const { user, ready } = usePlatformContext();
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('全部');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<SortField>('date');

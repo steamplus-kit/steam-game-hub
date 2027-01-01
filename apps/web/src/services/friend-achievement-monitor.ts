@@ -180,11 +180,11 @@ export class FriendAchievementMonitor {
       if (evt.eventType === 'start_game' && evt.gameId) {
         const appId = Number(evt.gameId);
         if (!Number.isFinite(appId)) continue;
-        await this.initializeSnapshot(evt.steamId, appId, evt.gameName, evt.friendName);
+        await this.initializeSnapshot(evt.steamId, appId, evt.gameName ?? '', evt.friendName ?? '');
       } else if ((evt.eventType === 'end_game' || evt.eventType === 'change_game') && evt.gameId) {
         const appId = Number(evt.gameId);
         if (!Number.isFinite(appId)) continue;
-        this.scheduleFinalCheck(evt.steamId, appId, evt.gameName, evt.friendName);
+        this.scheduleFinalCheck(evt.steamId, appId, evt.gameName ?? '', evt.friendName ?? '');
       }
     }
   }

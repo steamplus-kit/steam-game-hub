@@ -8,7 +8,7 @@
  *
  */
 
-import { db } from '../db/database.js';
+import { getDB } from '../db/database.js';
 import { loadSetting, saveSetting } from '../store/persist.js';
 
 // ═══ 类型定义 ═══
@@ -165,7 +165,7 @@ export interface EpicFreeRecord {
 
 export async function loadEpicFromDexie(): Promise<EpicFreeGame[]> {
   try {
-    const records = await db.epic_free_games.toArray();
+    const records = await getDB().epic_free_games.toArray();
     return records.map((r) => ({ ...r, isOwnedOnSteam: false }));
   } catch {
     return [];
@@ -187,7 +187,7 @@ export async function saveEpicToDexie(games: EpicFreeGame[]): Promise<void> {
     source: g.source,
     updatedAt: g.updatedAt,
   }));
-  await db.epic_free_games.bulkPut(records);
+  await getDB().epic_free_games.bulkPut(records);
 }
 
 /** 增量合并：新数据覆盖同 offerId，旧数据独有条目保留 */

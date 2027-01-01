@@ -442,7 +442,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   },
 
   /** ── 获取游戏列表 ── */
-  fetchGames: async (platform = 'steam') => {
+  fetchGames: async (_platform = 'steam') => {
     try {
       // 动态导入 SteamClient 避免循环依赖
       const { getSteamClient } = await import('../services');

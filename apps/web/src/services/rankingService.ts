@@ -382,8 +382,8 @@ export async function loadFriendsRanking(
         name: f.name,
         avatar: f.avatar || f.avatarMedium || f.avatarFull || '',
         profileUrl: f.profileUrl,
-        value: r.count,
-        friendCount: r.count,
+        value: r.count ?? 0,
+        friendCount: r.count ?? 0,
       });
       publicCount++;
     } else {
@@ -392,8 +392,8 @@ export async function loadFriendsRanking(
         name: f.name,
         avatar: f.avatar || f.avatarMedium || f.avatarFull || '',
         profileUrl: f.profileUrl,
-        value: r.count,
-        friendCount: r.count,
+        value: r.count ?? 0,
+        friendCount: r.count ?? 0,
       });
       publicCount++;
     }

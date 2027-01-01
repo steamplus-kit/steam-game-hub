@@ -8,7 +8,7 @@ import { cn } from '../../lib/utils';
 
 export default function WorkshopPage() {
   const { games, hydrate: loadGames } = useGameStore();
-  const { dlcs, isSyncing: isDLCSyncing, syncSource, lastSyncAt, hydrate: hydrateDLC, syncDLCsForGames, fetchDLCsFromAugSteam } = useDLCStore();
+  const { dlcs, isSyncing: isDLCSyncing, syncSource, hydrate: hydrateDLC, syncDLCsForGames, fetchDLCsFromAugSteam } = useDLCStore();
   const { startProgress, updateProgress, completeProgress, failProgress, tasks: progressTasks } = useProgressStore();
 
   const [selectedGameId, setSelectedGameId] = useState<number | null>(null);

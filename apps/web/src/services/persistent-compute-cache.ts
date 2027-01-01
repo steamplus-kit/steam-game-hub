@@ -7,7 +7,7 @@
  * 基于 IndexedDB (Dexie) 实现。
  */
 
-import { db } from '../db/database.js';
+import { getDB } from '../db/database.js';
 
 // ═══ 类型定义 ═══
 
@@ -60,7 +60,7 @@ export function createPCC<V>(
   async function hydrate(): Promise<void> {
     if (_hydrated) return;
     try {
-      const all = await db.settings.toArray();
+      const all = await getDB().settings.toArray();
       for (const row of all) {
         if (typeof row.key === 'string' && row.key.startsWith(fullPrefix)) {
           try {
@@ -226,7 +226,7 @@ function persistDebounced(key: string, entry: PCCEntry<unknown>): void {
 
 async function persistToIDB(key: string, entry: PCCEntry<unknown>): Promise<void> {
   try {
-    await db.settings.put({ key, value: JSON.stringify(entry), updatedAt: Date.now() });
+    await getDB().settings.put({ key, value: JSON.stringify(entry), updatedAt: Date.now() });
   } catch {
     // 静默失败
   }
@@ -234,7 +234,7 @@ async function persistToIDB(key: string, entry: PCCEntry<unknown>): Promise<void
 
 async function removeFromIDB(key: string): Promise<void> {
   try {
-    await db.settings.delete(key);
+    await getDB().settings.delete(key);
   } catch {
     // 静默失败
   }

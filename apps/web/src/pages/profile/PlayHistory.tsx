@@ -20,7 +20,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollReveal } from '@/components/animations';
 import { FeatureGate } from '@/components/FeatureGate';
-import { cn } from '@/lib/utils';
 import {
   Calendar,
   Gamepad2,
@@ -38,6 +37,7 @@ import {
   formatPlaytime,
   formatDateCN,
   formatRelativeTime,
+  toPlaytimeRecords,
 } from '@/services/player-statistics';
 import type { PlayHistoryEntry, PlayHistoryFilter } from '@/services/player-statistics';
 
@@ -84,7 +84,7 @@ function PlayHistoryContent() {
 
   /* ── 游玩历史数据 ── */
   const allHistory = useMemo(() => {
-    return calculatePlayHistory(games, summaryRecords, achievementRecords);
+    return calculatePlayHistory(games, toPlaytimeRecords(summaryRecords), achievementRecords);
   }, [games, summaryRecords, achievementRecords]);
 
   /* ── 筛选后的历史记录 ── */

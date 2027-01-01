@@ -592,7 +592,7 @@ export class SteamAuthenticatedClient {
    */
   private parsePurchaseHistoryPage(
     html: string,
-    prevCursor?: { time: number; ldate: string },
+    _prevCursor?: { time: number; ldate: string },
   ): PurchaseHistory {
     const transactions: Transaction[] = [];
     let nextCursor: { time: number; ldate: string } | null = null;

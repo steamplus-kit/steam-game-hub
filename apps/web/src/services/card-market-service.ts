@@ -44,11 +44,6 @@ const PAGE_SIZE = 100;
 /** 单游戏最大卡牌数上限（防止异常数据） */
 const MAX_CARDS_PER_GAME = 300;
 
-/** 需要向上取整费用的货币代码 */
-const CURRENCY_CODES_TO_ROUND = [
-  'JPY', 'IDR', 'UAH', 'CLP', 'COP', 'TWD', 'KZT', 'CRC', 'UYU', 'KRW', 'VND',
-];
-
 /** 市场费用规则（最低费用按货币区分） */
 const MARKET_FEE_RULES = [
   {
@@ -303,6 +298,7 @@ interface MarketSearchItem {
     name?: string;
     icon_url_large?: string;
     icon_url?: string;
+    market_fee?: number;
   };
 }
 
@@ -408,8 +404,8 @@ function resolveMarketFeeRule({
         const country = walletInfo.wallet_country.toUpperCase();
         // Web 环境无法获取 currencyCode，仅通过 country 匹配
         return (
-          (Number.isFinite(currencyId) && rule.currencyIds.includes(currencyId)) ||
-          rule.countries.includes(country)
+          (Number.isFinite(currencyId) && (rule.currencyIds as readonly number[]).includes(currencyId)) ||
+          (rule.countries as readonly string[]).includes(country)
         );
       }) || null
     );
@@ -695,18 +691,19 @@ async function fetchCardGroup(
   foil: boolean,
   includeBuyOrders: boolean,
   signal?: AbortSignal,
-  onProgress?: (message: string) => void,
+  onProgress?: (done: number, total: number, message: string) => void,
 ): Promise<CardGroup> {
   const cards: CardMarketInfo[] = [];
   let total = Infinity;
   let start = 0;
   const cardType = foil ? '闪卡' : '普通卡';
+  const report = (msg: string) => onProgress?.(cards.length, Number.isFinite(total) ? total : 0, msg);
 
   while (start < total && cards.length < MAX_CARDS_PER_GAME) {
     if (signal?.aborted) throw new Error('请求已取消');
 
     const url = buildMarketApiUrl(appId, foil, start, PAGE_SIZE);
-    onProgress?.(`正在获取${cardType}出售价 (${start}/${total === Infinity ? '?' : total})`);
+    report(`正在获取${cardType}出售价 (${start}/${total === Infinity ? '?' : total})`);
     const data = await getJson<MarketSearchResponse>(url, signal);
 
     if (data && data.success === false) {
@@ -729,7 +726,7 @@ async function fetchCardGroup(
   // 求购价查询
   if (includeBuyOrders && group.cards.length > 0) {
     group.buyQueried = true;
-    onProgress?.(`正在获取${cardType}求购价 (${group.cards.length} 张)`);
+    report(`正在获取${cardType}求购价 (${group.cards.length} 张)`);
     group.cards = await mapLimit(
       group.cards,
       BUY_ORDER_CONCURRENCY,
@@ -842,7 +839,7 @@ export async function fetchBatchCardMarketData(
     try {
       const gameData = await fetchGameCardMarketData(appId, {
         ...options,
-        onProgress: (done, gameTotal, message) => {
+        onProgress: (_done, _gameTotal, message) => {
           options?.onProgress?.(i + 1, total, `[App ${appId}] ${message}`);
         },
       });
@@ -867,34 +864,34 @@ export async function fetchBatchCardMarketData(
 /**
  * 计算卡牌组的总出售价合计（分）
  */
-export function summarizeGroupSellPrice(group: CardGroup): { total: number | null; complete: boolean } {
+export function summarizeGroupSellPrice(group: { queried: boolean; cards: Array<{ sellPrice?: number | null }> }): { total: number | null; complete: boolean } {
   if (!group.queried || group.cards.length === 0) return { total: null, complete: false };
   const values = group.cards.map((c) => c.sellPrice);
   const complete = values.every((v) => Number.isFinite(v));
   if (!complete) return { total: null, complete: false };
-  return { total: values.reduce((sum, v) => sum + (v || 0), 0), complete: true };
+  return { total: values.reduce<number>((sum, v) => sum + (v || 0), 0), complete: true };
 }
 
 /**
  * 计算卡牌组的总到手价合计（分）
  */
-export function summarizeGroupNetPrice(group: CardGroup): { total: number | null; complete: boolean } {
+export function summarizeGroupNetPrice(group: { queried: boolean; cards: Array<{ netPrice?: number | null }> }): { total: number | null; complete: boolean } {
   if (!group.queried || group.cards.length === 0) return { total: null, complete: false };
   const values = group.cards.map((c) => c.netPrice);
   const complete = values.every((v) => Number.isFinite(v));
   if (!complete) return { total: null, complete: false };
-  return { total: values.reduce((sum, v) => sum + (v || 0), 0), complete: true };
+  return { total: values.reduce<number>((sum, v) => sum + (v || 0), 0), complete: true };
 }
 
 /**
  * 计算卡牌组的总求购价合计（分）
  */
-export function summarizeGroupBuyPrice(group: CardGroup): { total: number | null; complete: boolean } {
+export function summarizeGroupBuyPrice(group: { buyQueried: boolean; cards: Array<{ buyPrice?: number | null }> }): { total: number | null; complete: boolean } {
   if (!group.buyQueried || group.cards.length === 0) return { total: null, complete: false };
   const values = group.cards.map((c) => c.buyPrice);
   const complete = values.every((v) => Number.isFinite(v));
   if (!complete) return { total: null, complete: false };
-  return { total: values.reduce((sum, v) => sum + (v || 0), 0), complete: true };
+  return { total: values.reduce<number>((sum, v) => sum + (v || 0), 0), complete: true };
 }
 
 /**

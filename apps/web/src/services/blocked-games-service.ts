@@ -4,7 +4,7 @@
  * 从 steam-tracker.com 获取锁区/下架游戏数据，支持手动 JSON 导入。
  */
 
-import { db } from '../db/database.js';
+import { getDB } from '../db/database.js';
 import { loadSetting, saveSetting } from '../store/persist.js';
 
 export type BlockType = 'banned' | 'purchase_disabled' | 'regional' | 'manual';
@@ -78,7 +78,7 @@ async function fetchBlockedFromTracker(): Promise<BlockedGame[]> {
 
 export async function loadBlockedFromDexie(): Promise<BlockedGame[]> {
   try {
-    const records = await db.blocked_games.toArray();
+    const records = await getDB().blocked_games.toArray();
     return records.map((r) => ({ ...r, isOwned: false }));
   } catch {
     return [];
@@ -91,7 +91,7 @@ export async function saveBlockedToDexie(games: BlockedGame[]): Promise<void> {
     regions: g.regions, ownerPercentage: g.ownerPercentage, headerImage: g.headerImage,
     source: g.source, updatedAt: g.updatedAt,
   }));
-  await db.blocked_games.bulkPut(records);
+  await getDB().blocked_games.bulkPut(records);
 }
 
 export async function mergeBlockedGames(fresh: BlockedGame[]): Promise<BlockedGame[]> {

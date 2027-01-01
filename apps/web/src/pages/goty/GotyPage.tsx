@@ -40,7 +40,7 @@ function KpiCard({ icon: Icon, label, value, color, bg }: {
   );
 }
 
-function GameCard({ game }: { game: import('../services/goty-service').GotyGame }) {
+function GameCard({ game }: { game: import('../../services/goty-service').GotyGame }) {
   return (
     <div className="group relative overflow-hidden rounded-xl border border-white/5 bg-white/[0.02] transition-all hover:border-white/10 hover:bg-white/[0.04]">
       <div className="relative aspect-[16/9] overflow-hidden bg-zinc-900">

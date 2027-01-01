@@ -647,7 +647,7 @@ export function WishlistDashboard() {
 
   // ─── 导入处理 ───
   const handleImportContent = useCallback(
-    (content: string, fileName?: string) => {
+    (content: string, _fileName?: string) => {
       setLoading(true);
       setError(null);
       try {

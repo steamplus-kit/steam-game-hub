@@ -283,7 +283,7 @@ function PageHeader() {
 // ─── 子组件：Section 2 — 账户信息 ───
 
 function AccountInfoSection() {
-  const { user, account } = usePlatformContext();
+  const { user } = usePlatformContext();
   const removeUser = usePlatformStore((s) => s.removeUser);
   const [showConfirm, setShowConfirm] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);

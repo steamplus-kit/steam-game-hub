@@ -226,7 +226,7 @@ export function TrendChartCard() {
 
   // 订阅本地 store（web 兜底数据源）
   const getPlaytimeDailyStats = usePlaytimeStore(s => s.getDailyStats);
-  const installedCount = useAppStatusStore(s => s.installedCount);
+  const installedCount = useAppStatusStore(s => s.localStatus?.installedCount ?? 0);
 
   /** 从 web 端 store 构造趋势数据（兜底） */
   const buildFromWebStore = async (): Promise<CombinedTrend> => {

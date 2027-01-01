@@ -186,7 +186,7 @@ export const useDelistedStore = create<DelistedStoreState>((set, get) => ({
   },
 
   // ── 手动刷新（显示 loading） ──
-  refresh: async (force = false) => {
+  refresh: async (_force = false) => {
     set({ refreshing: true, error: null });
 
     try {

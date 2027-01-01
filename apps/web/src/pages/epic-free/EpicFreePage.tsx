@@ -432,7 +432,7 @@ export default function EpicFreePage() {
           {/* 排序 */}
           <select
             value={filters.sortBy}
-            onChange={(e) => setFilters({ sortBy: e.target.value as EpicFreeFilters['sortBy'] })}
+            onChange={(e) => setFilters({ sortBy: e.target.value as (typeof filters)['sortBy'] })}
             className="h-9 rounded-lg border bg-background px-3 text-sm"
           >
             <option value="freeStartDate">按日期</option>

@@ -7,7 +7,7 @@
  * 数据源：通过 VITE_GOTY_DATA_BASE 指定（默认使用站点静态目录 /data/goty/）
  */
 
-import { db } from '../db/database.js';
+import { getDB } from '../db/database.js';
 import { loadSetting, saveSetting } from '../store/persist.js';
 
 // ═══ 类型定义 ═══
@@ -103,7 +103,7 @@ function normalize(raw: GotyGameRaw, year: number): GotyGame {
 
 export async function loadGotyFromDexie(): Promise<GotyGame[]> {
   try {
-    const records = await db.goty_games.toArray();
+    const records = await getDB().goty_games.toArray();
     return records.map((r) => ({ ...r, isOwned: false }));
   } catch {
     return [];
@@ -121,7 +121,7 @@ export async function saveGotyToDexie(games: GotyGame[]): Promise<void> {
     year: g.year,
     updatedAt: g.updatedAt,
   }));
-  await db.goty_games.bulkPut(records);
+  await getDB().goty_games.bulkPut(records);
 }
 
 export async function mergeGotyGames(fresh: GotyGame[]): Promise<GotyGame[]> {

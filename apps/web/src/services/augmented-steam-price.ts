@@ -210,7 +210,6 @@ export function convertAugOverviewToPriceFields(
   // 当前价格
   if (overview.current) {
     const { amount, currency } = overview.current.price;
-    const { amount: regularAmount } = overview.current.regular;
 
     regionPrices[regionCode] = {
       code: regionCode,

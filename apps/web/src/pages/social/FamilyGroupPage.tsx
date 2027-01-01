@@ -935,7 +935,7 @@ export default function FamilyGroupPage() {
 
     return {
       tooltip: {
-        formatter: (params: { value: [string, number] }) => {
+        formatter: (params: any) => {
           const [date, count] = params.value;
           return `<div style="font-size:12px"><b>${date}</b><br/>入库 <b style="color:#66c0f4">${count}</b> 款</div>`;
         },
@@ -991,7 +991,7 @@ export default function FamilyGroupPage() {
         backgroundColor: 'rgba(13, 17, 23, 0.95)',
         borderColor: '#30363d',
         textStyle: { color: '#e6edf3', fontSize: 12 },
-        formatter: (params: { name: string; value: number[] }) => {
+        formatter: (params: any) => {
           const idx = memberRadar.findIndex((m) => m.name === params.name);
           if (idx < 0) return params.name;
           const r = memberRadar[idx].raw;
@@ -1056,7 +1056,7 @@ export default function FamilyGroupPage() {
         backgroundColor: 'rgba(13, 17, 23, 0.95)',
         borderColor: '#30363d',
         textStyle: { color: '#e6edf3', fontSize: 12 },
-        formatter: (params: { value: [number, number, number] }) => {
+        formatter: (params: any) => {
           const [x, y, v] = params.value;
           return `<div style="font-size:12px"><b>${names[y]}</b> ∩ <b>${names[x]}</b><br/>共同入库 <b style="color:#66c0f4">${v}</b> 款</div>`;
         },
@@ -1097,7 +1097,7 @@ export default function FamilyGroupPage() {
             show: true,
             color: '#e6edf3',
             fontSize: 11,
-            formatter: (p: { value: [number, number, number] }) => (p.value[2] > 0 ? String(p.value[2]) : ''),
+            formatter: (p: any) => (p.value[2] > 0 ? String(p.value[2]) : ''),
           },
           itemStyle: { borderColor: '#0d1117', borderWidth: 1 },
         },
@@ -1181,7 +1181,7 @@ export default function FamilyGroupPage() {
           data: totalByMonth,
           itemStyle: {
             borderRadius: [4, 4, 0, 0],
-            color: (p: { value: number; dataIndex: number }) => {
+            color: (p: any) => {
               // 节日季高亮
               if ([10, 11, 5].includes(p.dataIndex)) return '#f0883e'; // 圣诞/夏促
               if ([6, 7].includes(p.dataIndex)) return '#10b981'; // 夏促
@@ -1194,7 +1194,7 @@ export default function FamilyGroupPage() {
             position: 'top',
             color: '#8b949e',
             fontSize: 10,
-            formatter: (p: { value: number }) => (p.value > 0 ? String(p.value) : ''),
+            formatter: (p: any) => (p.value > 0 ? String(p.value) : ''),
           },
         },
       ],

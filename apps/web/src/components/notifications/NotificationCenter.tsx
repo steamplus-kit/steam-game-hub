@@ -21,6 +21,9 @@ import {
   Tag,
   CreditCard,
   Users,
+  Gamepad2,
+  UserPlus,
+  Trophy,
   Info,
   X,
 } from 'lucide-react';
@@ -61,6 +64,24 @@ const TYPE_CONFIG: Record<
     color: 'text-orange-400',
     bg: 'bg-orange-500/15',
     label: '好友',
+  },
+  'friend-game-end': {
+    icon: Gamepad2,
+    color: 'text-teal-400',
+    bg: 'bg-teal-500/15',
+    label: '游戏结束',
+  },
+  'friend-status': {
+    icon: UserPlus,
+    color: 'text-emerald-400',
+    bg: 'bg-emerald-500/15',
+    label: '状态变更',
+  },
+  'friend-achievement': {
+    icon: Trophy,
+    color: 'text-amber-400',
+    bg: 'bg-amber-500/15',
+    label: '好友成就',
   },
   system: {
     icon: Info,

@@ -158,7 +158,7 @@ export async function reHydrateAfterPlatformSwitch(): Promise<void> {
   ];
 
   for (const store of resetStores) {
-    store.setState({ hydrated: false } as Record<string, unknown>);
+    (store as { setState: (partial: Record<string, unknown>) => void }).setState({ hydrated: false });
   }
 
   // 4) 重新水合业务 Store（业务 store 内部读取 getActivePlatformContext 自动按新 userId 加载）

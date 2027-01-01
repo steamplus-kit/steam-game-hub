@@ -178,7 +178,6 @@ type GameListType = 'shared' | 'myOnly' | 'friendOnly';
 function GameList({
   games,
   type,
-  myName,
   friendName,
 }: {
   games: ComparedGame[];

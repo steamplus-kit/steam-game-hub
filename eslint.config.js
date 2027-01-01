@@ -10,6 +10,12 @@ export default tseslint.config(
     ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/src-tauri/target/**', '**/*.config.js', '**/*.config.ts'],
   },
 
+  // Node 脚本（.mjs）全局变量
+  {
+    files: ['**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+
   // 基础 JS 规则
   js.configs.recommended,
 

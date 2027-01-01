@@ -20,7 +20,6 @@ import {
 import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
-import { Progress } from '../../components/ui/progress';
 import { useAchievementStore } from '../../store/achievementStore';
 import { FeatureGate } from '../../components/FeatureGate';
 import {
